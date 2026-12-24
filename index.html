@@ -10,25 +10,46 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>x</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://www.youtube.com" />
     <link rel="stylesheet" href="css/anim.css" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/tailwind.css" />
+    <noscript><style>#enter { display: none }</style></noscript>
+    <script>
+        const redirect = new URLSearchParams(location.search).get("redirect");
+        if (redirect) {
+            try {
+                const target = new URL(redirect, location.href);
+                if (/^https?:$/.test(target.protocol)) location.replace(target);
+            } catch (e) {}
+        }
+    </script>
+    <script defer src="js/audio.js"></script>
+    <script defer src="js/snowflakes.min.js"></script>
+    <script defer src="js/rand.js"></script>
 </head>
 <body>
-    <script src="https://www.youtube.com/iframe_api"></script>
-    <script src="js/audio.js"></script>
+    <button id="enter" type="button"><span>click to open</span></button>
+
     <div id="player"></div>
 
     <div class="fixed bottom-6 right-6 z-50 flex flex-col space-y-3">
-        <button id="muteBtn" onclick="toggleMute()"
-                class="music-control-btn bg-black bg-opacity-80 backdrop-blur-sm border border-gray-700 text-white p-3 rounded-full hover:bg-opacity-100 hover:border-gray-500 transition-all duration-300 group"
-                title="Mute/Unmute">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-            </svg>
-        </button>
+        <div class="volume-control flex">
+            <div class="volume-panel">
+                <div class="bg-black bg-opacity-80 backdrop-blur-sm border border-gray-700 rounded-full">
+                    <input id="volume" type="range" min="0" max="100" value="100" aria-label="Volume" />
+                </div>
+            </div>
+            <button id="muteBtn" type="button" aria-label="Mute/Unmute"
+                    class="music-control-btn bg-black bg-opacity-80 backdrop-blur-sm border border-gray-700 text-white p-3 rounded-full hover:bg-opacity-100 hover:border-gray-500 transition-all duration-300 group"
+                    title="Mute/Unmute">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+            </button>
+        </div>
 
-        <button id="nextBtn" onclick="playNext()"
+        <button id="nextBtn" type="button" aria-label="Next Song"
                 class="music-control-btn bg-black bg-opacity-80 backdrop-blur-sm border border-gray-700 text-white p-3 rounded-full hover:bg-opacity-100 hover:border-gray-500 transition-all duration-300 group"
                 title="Next Song">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -37,63 +58,10 @@
         </button>
     </div>
 
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-80 backdrop-blur-sm border-b border-gray-800">
-        <div class="max-w-4xl mx-auto px-4 py-3">
-            <div class="flex justify-center space-x-8">
-                <a href="index.html" class="nav-link text-white hover:text-gray-400 transition-colors duration-300 text-sm uppercase tracking-wider border-b border-white">
-                    Home
-                </a>
-                <a href="projects.html" class="nav-link text-white hover:text-gray-400 transition-colors duration-300 text-sm uppercase tracking-wider">
-                    Projects
-                </a>
-            </div>
-        </div>
-    </nav>
-
     <div class="main-content pt-16">
-        <a class="cursor" onclick="location.reload();">
-            <img class="" draggable="false" src="/placeholder.svg" id="image" style="display: block"/>
+        <a class="cursor" id="gif" role="button" tabindex="0" aria-label="new gif">
+            <img draggable="false" id="image" alt="" style="display: block"/>
         </a>
-
-        <script>
-            const params = new URLSearchParams(window.location.search);
-            const url = params.get("redirect");
-            if (url) {
-                window.location.href = url;
-            }
-            const picture = document.getElementById("image");
-            const imageSources = [
-                "pics/pic.png",
-                "pics/lain.gif",
-                "pics/lain2.gif",
-                "pics/lain3.gif",
-                "pics/lain4.gif",
-                "pics/lain5.gif",
-                "pics/lain6.gif",
-                "pics/laihhhn3.gif",
-                "pics/lain7.gif",
-                "pics/tvlain.gif",
-                "pics/stand.gif",
-            ];
-            const randomIndex = Math.floor(Math.random() * imageSources.length);
-            picture.src = imageSources[randomIndex];
-            if (picture.src.includes("pic.png")) {
-                picture.className = "hanginggirl animated infinite swing nodrag";
-            } else if (picture.src.includes("laihhhn3.gif")) {
-                picture.className = "nocontrast animated infinite nodrag";
-            } else {
-                picture.className = "hanginggirl animated infinite nodrag";
-            }
-        </script>
-
-        <script src="https://unpkg.com/magic-snowflakes/dist/snowflakes.min.js"></script>
-        <script>
-            var sf = new Snowflakes({
-                color: "#ffffff",
-                speed: 0.2,
-                wind: true,
-            });
-        </script>
 
         <pre class="links nodrag">
 <a href="https://hackmyvm.eu/public/?u=NotTheFish" target="_blank">hmv.eu/notthefish</a>
@@ -102,14 +70,11 @@
 <a href="mailto:ayxdacat@hitler.rocks">ayxdacat@hitler.rocks</a>
         </pre>
 
-        <pre class="nodrag" id="art" style="font-size: smaller"></pre>
-        <script src="js/rand.js"></script>
+        <pre class="nodrag" id="art" role="button" tabindex="0" aria-label="new art" style="font-size: smaller"></pre>
 
         <pre>
             <div class="nodrag" id="songtitle">not playing</div>
         </pre>
     </div>
-
-    <script src="js/navigation.js"></script>
 </body>
 </html>
